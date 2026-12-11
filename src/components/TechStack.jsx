@@ -40,7 +40,6 @@ export default function TechStack() {
     const [visible, setVisible] = useState(false)
 
     useEffect(() => {
-        // One-time fade-in animation
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {

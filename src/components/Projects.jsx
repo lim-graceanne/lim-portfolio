@@ -59,10 +59,8 @@ function ProjectCard({ project, duplicate = false }) {
             className={`project-card hover-3d group shrink-0 ${project.href ? 'cursor-pointer' : ''
                 }`}
         >
-            {/* Glassmorphic Card */}
             <article className="card grid w-full min-w-0 items-stretch gap-6 rounded-2xl border border-solid border-white/60 bg-white/30 p-5 shadow-lg shadow-base-100/5 backdrop-blur-xl md:grid-cols-[2fr_3fr]">
 
-                {/* Project Image */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-base-100/10">
 
                     {project.image ? (
@@ -77,7 +75,6 @@ function ProjectCard({ project, duplicate = false }) {
                         </div>
                     )}
 
-                    {/* Redirect Overlay */}
                     {project.href && (
                         <div className="project-image-overlay pointer-events-none absolute inset-0 flex items-end justify-end bg-black/50 p-4 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                             <LuArrowUpRight
@@ -90,27 +87,22 @@ function ProjectCard({ project, duplicate = false }) {
 
                 </div>
 
-                {/* Project Information */}
                 <div className="card-body min-w-0 justify-between gap-5 p-0">
 
                     <div>
-                        {/* Year */}
                         <em className="text-sm">
                             {project.year}
                         </em>
 
-                        {/* Title */}
                         <h3 className="card-title mt-1 text-lg leading-tight font-bold">
                             {project.title}
                         </h3>
 
-                        {/* Description */}
                         <p className="mt-2 text-sm leading-relaxed">
                             {project.description}
                         </p>
                     </div>
 
-                    {/* Technology Stack */}
                     <div className="flex flex-wrap gap-2">
                         {project.technologies.map((technology) => (
                             <span
@@ -126,7 +118,6 @@ function ProjectCard({ project, duplicate = false }) {
 
             </article>
 
-            {/* 8 hover zones for the daisyUI 3D effect */}
             {Array.from({ length: 8 }, (_, index) => (
                 <div key={index} aria-hidden="true" />
             ))}
@@ -140,7 +131,6 @@ export default function Projects() {
     const [visible, setVisible] = useState(false)
     const headingRef = useRef(null)
 
-    // One-time heading fade-in animation
     useEffect(() => {
         const observer = new IntersectionObserver(
             ([entry]) => {
@@ -159,7 +149,6 @@ export default function Projects() {
         return () => observer.disconnect()
     }, [])
 
-    // Adjust carousel scrolling speed
     const updateScrollSpeed = (event, speed) => {
         const track = event.currentTarget.querySelector('.projects-track')
 
@@ -175,7 +164,6 @@ export default function Projects() {
             id="projects"
             className="flex min-h-[65svh] flex-col justify-center gap-16 overflow-hidden bg-base-content py-20 text-base-100"
         >
-            {/* Section Heading */}
             <div className="relative mx-auto w-full max-w-6xl px-6">
                 <h2
                     ref={headingRef}
@@ -212,7 +200,6 @@ export default function Projects() {
             >
                 <div className="projects-track">
 
-                    {/* Original Projects */}
                     <div className="projects-group">
                         {projects.map((project) => (
                             <ProjectCard
@@ -222,7 +209,6 @@ export default function Projects() {
                         ))}
                     </div>
 
-                    {/* Duplicate Projects for Seamless Loop */}
                     <div
                         aria-hidden="true"
                         className="projects-group projects-copy"

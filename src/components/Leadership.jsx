@@ -24,7 +24,6 @@ const roles = [
     },
 ]
 
-// Final position of each image from the center (x, y in % of stage width) and tilt
 const spots = [
     { x: -33, y: -24, r: -10 },
     { x: 0, y: -31, r: 3 },
@@ -97,7 +96,6 @@ export default function Leadership() {
 
         let previousScrollY = window.scrollY
 
-        // Folder parallax progress
         const update = () => {
             const section = sectionRef.current.getBoundingClientRect()
 
@@ -117,7 +115,6 @@ export default function Leadership() {
             )
         }
 
-        // Detect scroll direction
         const handleScroll = () => {
             const currentScrollY = window.scrollY
 
@@ -130,7 +127,6 @@ export default function Leadership() {
             update()
         }
 
-        // One-time text fade-in animation
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -243,13 +239,10 @@ export default function Leadership() {
             return
         }
 
-        // Capture the current animation position
         const currentTransform = getComputedStyle(preview).transform
 
-        // Cancel any unfinished opening animation
         animationRef.current?.cancel()
 
-        // Recalculate the original thumbnail position
         const destination = getThumbnailGeometry(thumbnail)
 
         const endTransform = getPreviewTransform(
@@ -280,7 +273,6 @@ export default function Leadership() {
         try {
             await animation.finished
         } catch {
-            // Handle interrupted animations
         } finally {
             if (modal.open) {
                 modal.close()
@@ -307,7 +299,6 @@ export default function Leadership() {
             >
                 <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
 
-                    {/* Leadership Information */}
                     <div
                         className={`transition-opacity duration-700 motion-reduce:opacity-100 motion-reduce:transition-none ${textVisible ? 'opacity-100' : 'opacity-0'
                             }`}

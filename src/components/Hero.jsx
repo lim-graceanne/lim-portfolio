@@ -9,7 +9,6 @@ const greeting = 'Hi! I’m'
 const name = 'Grace Anne Lim.'
 const total = greeting.length + name.length
 
-// Shows the typed part, a cursor, and keeps the rest invisible so nothing jumps
 function Typed({ text, count, cursor }) {
     return (
         <>
@@ -50,7 +49,7 @@ export default function Hero() {
     useEffect(() => {
         const timer = setInterval(() => {
             setCount((c) => Math.min(c + 1, total))
-        }, 100) // typing speed in milliseconds
+        }, 100)
         return () => clearInterval(timer)
     }, [])
 
