@@ -5,31 +5,227 @@
   themes: false;
 }
 
-@plugin "daisyui/theme" {
-    name: "grace";
-    default: true;
-    color-scheme: dark;
+:root {
+  --palette-light-gray: #e8e8e8;
+  --palette-charcoal: #2b2b2b;
+  --palette-soft-blue: #c7d5e4;
+  --palette-gunmetal: #2a3439;
+}
 
-    --color-base-100: #2b2b2b;
-    --color-base-200: #2a3439;
-    --color-base-300: #242424;
-    --color-base-content: #e8e8e8;
-    --color-primary: #c7d5e4;
-    --color-primary-content: #2a3439;
-    --color-neutral: #2a3439;
-    --color-neutral-content: #e8e8e8;
+@plugin "daisyui/theme" {
+  name: "grace";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: var(--palette-charcoal);
+  --color-base-200: var(--palette-gunmetal);
+  --color-base-300: var(--palette-gunmetal);
+  --color-base-content: var(--palette-light-gray);
+
+  --color-primary: var(--palette-soft-blue);
+  --color-primary-content: var(--palette-gunmetal);
+
+  --color-neutral: var(--palette-gunmetal);
+  --color-neutral-content: var(--palette-light-gray);
 }
 
 @theme {
-    --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --animate-border-fade: border-fade 5s ease-in-out infinite;
+
+  @keyframes border-fade {
+
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body:has([role="status"].fixed) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes pubmat-bounce {
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -3cqw;
+  }
+}
+
+.pubmat-bounce {
+  animation: pubmat-bounce 5s ease-in-out infinite;
+}
+
+/* Pubmat preview backdrop */
+.pubmat-preview::backdrop {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.pubmat-preview[open]:not([data-closing])::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .pubmat-preview[open]:not([data-closing])::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pubmat-preview::backdrop {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pubmat-bounce {
+    animation: none;
+  }
+}
+
+/* Projects Carousel */
+#projects {
+  background-image:
+    radial-gradient(ellipse at 15% 30%,
+      var(--palette-soft-blue),
+      transparent 50%),
+    radial-gradient(ellipse at 85% 75%,
+      var(--palette-soft-blue),
+      transparent 50%);
+}
+
+.projects-viewport {
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.projects-track {
+  display: flex;
+  width: max-content;
+  animation: projects-scroll 40s linear infinite;
+}
+
+.projects-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2.5rem;
+  padding: 2rem 1.25rem;
+}
+
+@keyframes projects-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause scrolling for keyboard focus or manual control */
+
+.projects-viewport:focus-within .projects-track,
+.projects-viewport[data-paused="true"] .projects-track {
+  animation-play-state: paused;
+}
+
+/* Responsive Project Card */
+
+.project-card {
+  width: 82cqw;
+}
+
+@media (min-width: 768px) {
+  .project-card {
+    width: max(min(65cqw, 44rem),
+        calc(100cqw / 3 - 3rem));
+  }
+}
+
+/* Keyboard Navigation */
+
+.projects-viewport:has(:focus-visible) {
+  overflow-x: auto;
+}
+
+.projects-viewport:has(:focus-visible) .projects-track {
+  animation: none;
+}
+
+.projects-viewport:has(:focus-visible) .projects-copy {
+  display: none;
+}
+
+/* Touch Devices */
+
+@media (hover: none) {
+  .projects-viewport {
+    overflow-x: auto;
+  }
+
+  .projects-track {
+    animation: none;
+  }
+
+  .projects-copy {
+    display: none;
+  }
+
+  .project-image-overlay {
+    opacity: 1;
+    background-color: rgb(0 0 0 / 20%);
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-viewport {
+    overflow-x: auto;
+  }
+
+  .projects-track {
+    animation: none;
+  }
+
+  .projects-copy {
+    display: none;
+  }
+
+  .project-image-overlay {
+    transition: none;
+  }
+
+  #projects .hover-3d> :first-child {
+    transform: none;
+    scale: 1;
+    transition: none;
+  }
+
+  #projects .hover-3d> :first-child::before {
+    opacity: 0;
+  }
 }

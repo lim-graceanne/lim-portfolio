@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import logo from '../assets/gal.png'
 
 const links = ['About', 'Projects', 'Contact']
 
@@ -20,13 +21,17 @@ export default function Navbar() {
         >
             <nav
                 className={`w-full border text-primary-content transition-all duration-500 motion-reduce:transition-none ${scrolled
-                        ? 'max-w-4xl rounded-3xl border-white/30 bg-primary/75 shadow-lg backdrop-blur-lg'
-                        : 'max-w-full rounded-none border-transparent bg-primary'
+                    ? 'max-w-4xl rounded-3xl border-base-content/30 bg-primary/75 shadow-lg shadow-neutral/30 backdrop-blur-lg'
+                    : 'max-w-full rounded-none border-transparent bg-primary'
                     }`}
             >
                 <div className="navbar mx-auto max-w-6xl px-6">
-                    <a href="#home" className="flex-1 text-xl font-extrabold">
-                        Grace Anne
+                    <a href="#home" className="flex flex-1 items-center">
+                        <img
+                            src={logo}
+                            alt="Grace Anne Lim"
+                            className="h-14 w-auto object-contain"
+                        />
                     </a>
 
                     <ul className="menu menu-horizontal hidden gap-2 font-semibold sm:flex">
