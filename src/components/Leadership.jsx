@@ -85,46 +85,113 @@ export default function Leadership() {
 
     const [selectedPubmat, setSelectedPubmat] = useState(null)
 
-    const [progress, setProgress] = useState(0)
+    const [introDone, setIntroDone] = useState(
+    () =>
+        window.location.hash === '#leadership' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !window.matchMedia('(min-width: 1024px)').matches
+    )
+
+    const introDoneRef = useRef(introDone)
+    const pendingScrollRef = useRef(null)
+
+    const [progress, setProgress] = useState(introDone ? 1 : 0)
     const [textVisible, setTextVisible] = useState(false)
-    const [scrollingUp, setScrollingUp] = useState(false)
 
     useEffect(() => {
-        const reduced = window.matchMedia(
+        const reducedMotion = window.matchMedia(
             '(prefers-reduced-motion: reduce)'
-        ).matches
+        )
 
-        let previousScrollY = window.scrollY
+        const desktop = window.matchMedia(
+            '(min-width: 1024px)'
+        )
 
-        const update = () => {
-            const section = sectionRef.current.getBoundingClientRect()
+        const finishIntro = (preserveScroll = false) => {
+            if (introDoneRef.current) return
 
-            const scrolled =
-                -section.top / Math.max(
-                    section.height - window.innerHeight, 1
+            if (
+                preserveScroll &&
+                sectionRef.current &&
+                stickyRef.current
+            ) {
+                const section = sectionRef.current.getBoundingClientRect()
+
+                const scrollRange = Math.max(
+                    section.height - stickyRef.current.offsetHeight,
+                    0
                 )
 
-            const desktop = window.matchMedia(
-                '(min-width: 1024px)'
-            ).matches
+                pendingScrollRef.current =
+                    window.scrollY -
+                    Math.min(
+                        Math.max(-section.top, 0),
+                        scrollRange
+                    )
+            }
 
-            setProgress(
-                reduced || !desktop
-                    ? 1
-                    : clamp(scrolled / 0.7)
+            introDoneRef.current = true
+
+            setProgress(1)
+            setTextVisible(true)
+            setIntroDone(true)
+        }
+
+        const update = () => {
+            if (introDoneRef.current) return
+
+            if (reducedMotion.matches || !desktop.matches) {
+                finishIntro()
+                return
+            }
+
+            if (!sectionRef.current || !stickyRef.current) return
+
+            const section = sectionRef.current.getBoundingClientRect()
+
+            const scrollRange = Math.max(
+                section.height - stickyRef.current.offsetHeight,
+                1
             )
+
+            const scrolled = -section.top / scrollRange
+            const nextProgress = clamp(scrolled / 0.7)
+
+            setProgress(nextProgress)
+
+            if (nextProgress >= 1) {
+                finishIntro(true)
+            }
         }
 
         const handleScroll = () => {
-            const currentScrollY = window.scrollY
+            update()
+        }
 
-            if (currentScrollY !== previousScrollY) {
-                setScrollingUp(currentScrollY < previousScrollY)
+        const handleNavigation = (event) => {
+            if (
+                event.button !== 0 ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return
             }
 
-            previousScrollY = currentScrollY
+            const link = event.target.closest?.(
+                'a[href="#leadership"]'
+            )
 
-            update()
+            if (link) {
+                finishIntro()
+            }
+        }
+
+        const handleHashChange = () => {
+            if (window.location.hash === '#leadership') {
+                finishIntro()
+            }
         }
 
         const observer = new IntersectionObserver(
@@ -146,13 +213,41 @@ export default function Leadership() {
         })
 
         window.addEventListener('resize', update)
+        window.addEventListener('hashchange', handleHashChange)
+
+        document.addEventListener(
+            'click',
+            handleNavigation,
+            true
+        )
 
         return () => {
             observer.disconnect()
+
             window.removeEventListener('scroll', handleScroll)
             window.removeEventListener('resize', update)
+            window.removeEventListener('hashchange', handleHashChange)
+
+            document.removeEventListener(
+                'click',
+                handleNavigation,
+                true
+            )
         }
     }, [])
+
+    useLayoutEffect(() => {
+        if (!introDone || pendingScrollRef.current === null) return
+
+        const target = pendingScrollRef.current
+
+        pendingScrollRef.current = null
+
+        window.scrollTo({
+            top: target,
+            behavior: 'instant',
+        })
+    }, [introDone])
 
     useLayoutEffect(() => {
         if (!selectedPubmat) return
@@ -285,17 +380,23 @@ export default function Leadership() {
     }
 
     const spread = progress >= 1
-    const bouncing = spread && !scrollingUp
+    const bouncing = spread
 
     return (
         <section
             ref={sectionRef}
             id="leadership"
-            className="bg-primary text-primary-content lg:h-[260svh]"
+            className={`bg-primary text-primary-content ${
+                introDone ? 'lg:min-h-svh' : 'lg:h-[260svh]'
+            }`}
         >
             <div
                 ref={stickyRef}
-                className="relative px-6 pt-24 pb-12 lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:pb-8"
+                className={`relative px-6 pt-24 pb-12 lg:flex lg:flex-col lg:justify-center lg:pb-8 ${
+                    introDone
+                        ? 'lg:min-h-svh'
+                        : 'lg:sticky lg:top-0 lg:h-svh'
+                }`}
             >
                 <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
 
@@ -347,7 +448,9 @@ export default function Leadership() {
                                         }}
                                     >
                                         <div
-                                            className={`overflow-hidden rounded-xl border-2 border-base-content bg-neutral shadow-lg shadow-neutral/30 ${bouncing ? 'pubmat-bounce' : ''}`}
+                                            className={`overflow-hidden rounded-xl border-2 border-base-content bg-neutral shadow-lg shadow-neutral/30 ${
+                                                bouncing ? 'pubmat-bounce' : ''
+                                            }`}
                                             style={{
                                                 animationDelay: `${i * 80}ms`,
                                                 animationPlayState:

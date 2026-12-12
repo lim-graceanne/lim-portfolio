@@ -1,0 +1,180 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="240"
+    height="150"
+    viewBox="0 0 240 150"
+>
+    <defs>
+        <pattern
+            id="mesh"
+            width="10"
+            height="10"
+            patternUnits="userSpaceOnUse"
+        >
+            <rect
+                x="1.3"
+                y="1.3"
+                width="7.4"
+                height="7.4"
+                rx="0.8"
+                fill="black"
+            />
+        </pattern>
+
+        <mask
+            id="lace-cutouts"
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="150"
+            height="240"
+        >
+            <rect width="150" height="240" fill="white"/>
+
+            <!-- Upper circular eyelets -->
+            <g fill="black">
+                <circle cx="7.5" cy="24" r="5.5"/>
+                <circle cx="22.5" cy="24" r="5.5"/>
+                <circle cx="37.5" cy="24" r="5.5"/>
+                <circle cx="52.5" cy="24" r="5.5"/>
+                <circle cx="67.5" cy="24" r="5.5"/>
+                <circle cx="82.5" cy="24" r="5.5"/>
+                <circle cx="97.5" cy="24" r="5.5"/>
+                <circle cx="112.5" cy="24" r="5.5"/>
+                <circle cx="127.5" cy="24" r="5.5"/>
+                <circle cx="142.5" cy="24" r="5.5"/>
+            </g>
+
+            <!-- Fine lace mesh -->
+            <rect
+                x="0"
+                y="40"
+                width="150"
+                height="94"
+                fill="url(#mesh)"
+            />
+
+            <!-- Embroidered floral base -->
+            <path
+                d="
+                    M75 59
+                    C66 65 60 70 57 77
+                    C44 76 36 90 42 103
+                    C32 114 39 130 53 134
+                    L63 151
+                    H87
+                    L97 134
+                    C111 130 118 114 108 103
+                    C114 90 106 76 93 77
+                    C90 70 84 65 75 59
+                    Z
+                "
+                fill="white"
+            />
+
+            <!-- Flower petals -->
+            <g fill="black">
+                <ellipse cx="75" cy="80" rx="8" ry="11"/>
+
+                <ellipse
+                    cx="75" cy="80" rx="8" ry="11"
+                    transform="rotate(60 75 103)"
+                />
+
+                <ellipse
+                    cx="75" cy="80" rx="8" ry="11"
+                    transform="rotate(120 75 103)"
+                />
+
+                <ellipse
+                    cx="75" cy="80" rx="8" ry="11"
+                    transform="rotate(180 75 103)"
+                />
+
+                <ellipse
+                    cx="75" cy="80" rx="8" ry="11"
+                    transform="rotate(240 75 103)"
+                />
+
+                <ellipse
+                    cx="75" cy="80" rx="8" ry="11"
+                    transform="rotate(300 75 103)"
+                />
+
+                <circle cx="75" cy="103" r="7"/>
+            </g>
+
+            <!-- Main teardrop opening -->
+            <path
+                d="
+                    M75 137
+                    C69 154 58 169 58 186
+                    C58 208 92 208 92 186
+                    C92 169 81 154 75 137
+                    Z
+                "
+                fill="black"
+            />
+
+            <!-- Left teardrop opening -->
+            <path
+                d="
+                    M45 135
+                    C30 142 22 156 27 170
+                    C33 186 49 180 52 165
+                    C55 153 49 142 45 135
+                    Z
+                "
+                fill="black"
+            />
+
+            <!-- Right teardrop opening -->
+            <path
+                d="
+                    M105 135
+                    C120 142 128 156 123 170
+                    C117 186 101 180 98 165
+                    C95 153 101 142 105 135
+                    Z
+                "
+                fill="black"
+            />
+
+            <!-- Small decorative cutouts -->
+            <g fill="black">
+                <ellipse cx="12" cy="145" rx="6" ry="10"/>
+                <ellipse cx="138" cy="145" rx="6" ry="10"/>
+
+                <circle cx="19" cy="172" r="5"/>
+                <circle cx="131" cy="172" r="5"/>
+
+                <circle cx="31" cy="188" r="5"/>
+                <circle cx="119" cy="188" r="5"/>
+
+                <circle cx="43" cy="202" r="5"/>
+                <circle cx="107" cy="202" r="5"/>
+
+                <circle cx="58" cy="215" r="5.5"/>
+                <circle cx="92" cy="215" r="5.5"/>
+
+                <circle cx="75" cy="224" r="6"/>
+            </g>
+        </mask>
+    </defs>
+
+    <!-- Rotate the lace vertically, with scallops facing inward -->
+    <g transform="matrix(0 1 1 0 0 0)">
+        <path
+            d="
+                M0 10
+                H150
+                V147
+                C137 188 106 239 75 239
+                C44 239 13 188 0 147
+                Z
+            "
+            fill="white"
+            mask="url(#lace-cutouts)"
+        />
+    </g>
+</svg>

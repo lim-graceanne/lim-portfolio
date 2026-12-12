@@ -4,8 +4,10 @@ import { Analytics } from '@vercel/analytics/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import TechStack from './components/TechStack'
+import About from './components/About'
 import Leadership from './components/Leadership'
 import Projects from './components/Projects'
+import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
 
 export default function App() {
@@ -59,24 +61,13 @@ export default function App() {
         <main>
           <Hero />
           <TechStack />
-
-          <section
-            id="about"
-            className="min-h-svh bg-neutral p-24"
-          >
-            About
-          </section>
-
+          <About />
           <Projects />
           <Leadership />
-
-          <section
-            id="contact"
-            className="min-h-svh bg-neutral p-24"
-          >
-            Contact
-          </section>
         </main>
+
+        <Footer />
+        
       </div>
       <Analytics />
     </>

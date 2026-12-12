@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/gal.png'
 
-const links = ['About', 'Projects', 'Contact']
+const links = [
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Experience', href: '#leadership' },
+]
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
@@ -34,10 +38,12 @@ export default function Navbar() {
                         />
                     </a>
 
-                    <ul className="menu menu-horizontal hidden gap-2 font-semibold sm:flex">
-                        {links.map((link) => (
-                            <li key={link}>
-                                <a href={`#${link.toLowerCase()}`}>{link}</a>
+                    <ul className="navbar-nav menu menu-horizontal hidden gap-2 font-semibold sm:flex">
+                        {links.map(({ label, href }) => (
+                            <li key={label}>
+                                <a href={href} className="navbar-nav-link">
+                                    {label}
+                                </a>
                             </li>
                         ))}
                     </ul>
@@ -53,11 +59,15 @@ export default function Navbar() {
                 </div>
 
                 {open && (
-                    <ul className="menu w-full px-4 pb-4 font-semibold sm:hidden">
-                        {links.map((link) => (
-                            <li key={link}>
-                                <a href={`#${link.toLowerCase()}`} onClick={() => setOpen(false)}>
-                                    {link}
+                    <ul className="navbar-nav menu w-full px-4 pb-4 font-semibold sm:hidden">
+                        {links.map(({ label, href }) => (
+                            <li key={label}>
+                                <a
+                                    href={href}
+                                    onClick={() => setOpen(false)}
+                                    className="navbar-nav-link"
+                                >
+                                    {label}
                                 </a>
                             </li>
                         ))}
