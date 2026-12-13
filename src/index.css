@@ -174,7 +174,8 @@ body:has([role="status"].fixed) {
 .projects-track {
   display: flex;
   width: max-content;
-  animation: projects-scroll 40s linear infinite;
+  /* about 14s per project, so the speed stays the same for any number of projects */
+  animation: projects-scroll calc(var(--count, 3) * 14s) linear infinite;
 }
 
 .projects-group {
@@ -201,6 +202,7 @@ body:has([role="status"].fixed) {
 
 .project-card {
   width: 82cqw;
+  transition: scale 200ms ease;
 }
 
 @media (min-width: 768px) {
@@ -221,22 +223,16 @@ body:has([role="status"].fixed) {
   display: none;
 }
 
+/* Touch screens: the auto-scroll keeps running. Only the hover-only
+   arrow is shown all the time, and cards get a small press effect. */
 @media (hover: none) {
-  .projects-viewport {
-    overflow-x: auto;
-  }
-
-  .projects-track {
-    animation: none;
-  }
-
-  .projects-copy {
-    display: none;
-  }
-
   .project-image-overlay {
     opacity: 1;
     background-color: rgb(0 0 0 / 20%);
+  }
+
+  .project-card:active {
+    scale: 0.97;
   }
 }
 
@@ -251,6 +247,10 @@ body:has([role="status"].fixed) {
 
   .projects-copy {
     display: none;
+  }
+
+  .project-card {
+    transition: none;
   }
 
   .project-image-overlay {

@@ -10,7 +10,7 @@ import {
 } from "react-icons/lu";
 
 const photos = Object.values(
-  import.meta.glob("../assets/about-photo.{png,jpg,jpeg,webp}", {
+  import.meta.glob("../assets/about-lim.JPG", {
     eager: true,
     import: "default",
   }),
@@ -18,7 +18,7 @@ const photos = Object.values(
 const photo = photos[0];
 
 const bio =
-  "BSIT student at the Polytechnic University of the Philippines, Taguig Campus, aspiring to become a frontend developer and UI/UX designer. Passionate about turning ideas into clean, easy-to-use, and good-looking websites, from Figma designs to working code. Pays close attention to the small details that make a product simple and enjoyable to use. Always learning about user-centered design, responsive layouts, and modern web technologies, and eager to work with teams and grow with every opportunity.";
+  "BSIT student at the Polytechnic University of the Philippines, Taguig Campus. Passionate about turning ideas into clean, easy-to-use, and good-looking websites, from Figma designs to working code. Pays close attention to the small details that make a product simple and enjoyable to use. Always learning about user-centered design, responsive layouts, and modern web technologies, and eager to work with teams and grow with every opportunity.";
 
 const skills = [
   { title: "Page Layout", icon: LuLayoutTemplate },
@@ -248,7 +248,7 @@ export default function About() {
         <div className="flex flex-col gap-6 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           <RhinestoneTitle text="About Me" play={visible} />
 
-          <figure className="about-polaroid w-full max-w-sm self-start">
+          <figure className="about-polaroid w-full max-w-xs self-start">
             <div className="about-polaroid-photo aspect-[4/3] overflow-hidden">
               {photo ? (
                 <img
